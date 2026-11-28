@@ -2,6 +2,8 @@ import { NestFactory } from '@nestjs/core';
 import { ValidationPipe } from '@nestjs/common';
 import { DocumentBuilder, SwaggerModule } from '@nestjs/swagger';
 import { AppModule } from './app.module';
+import { join } from 'path';
+import * as express from 'express';
 
 async function bootstrap() {
   const app = await NestFactory.create(AppModule);
@@ -41,6 +43,20 @@ async function bootstrap() {
 
   const document = SwaggerModule.createDocument(app, config);
   SwaggerModule.setup('api/docs', app, document);
+
+  // Serve built React/Vite frontend from padhouse_backend/public
+  const publicDir = join(__dirname, '..', 'public');
+  app.use(express.static(publicDir));
+  app.use((req, res, next) => {
+    if (
+      req.method === 'GET' &&
+      !req.path.startsWith('/api') &&
+      !req.path.startsWith('/health')
+    ) {
+      return res.sendFile(join(publicDir, 'index.html'));
+    }
+    next();
+  });
 
   const port = process.env.PORT || 4000;
   await app.listen(port, '0.0.0.0');
