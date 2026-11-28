@@ -13,6 +13,12 @@ export default defineConfig(() => {
     },
     preview: {
       allowedHosts: ['padhouse-store-1.onrender.com', '.onrender.com'],
+      proxy: {
+        '/api': {
+          target: process.env.BACKEND_URL || 'http://localhost:4000',
+          changeOrigin: true,
+        },
+      },
     },
     server: {
       // HMR is disabled in AI Studio via DISABLE_HMR env var.
@@ -20,6 +26,12 @@ export default defineConfig(() => {
       hmr: process.env.DISABLE_HMR !== 'true',
       // Disable file watching when DISABLE_HMR is true to save CPU during agent edits.
       watch: process.env.DISABLE_HMR === 'true' ? null : {},
+      proxy: {
+        '/api': {
+          target: process.env.BACKEND_URL || 'http://localhost:4000',
+          changeOrigin: true,
+        },
+      },
     },
   };
 });

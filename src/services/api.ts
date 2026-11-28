@@ -1,7 +1,47 @@
 import { Order, Product } from '../types';
 
-export const API_BASE_URL =
-  (import.meta as any).env?.VITE_API_BASE_URL || 'http://localhost:4000/api/v1';
+/**
+ * Resolves and normalizes the API base URL:
+ * - Checks VITE_API_URL and VITE_API_BASE_URL (giving precedence to VITE_API_URL).
+ * - Strips trailing slashes cleanly.
+ * - Defaults to relative '/api/v1' for unified same-origin deployments.
+ */
+export function normalizeApiBaseUrl(rawUrl?: string): string {
+  const envUrl =
+    rawUrl ??
+    (import.meta as any).env?.VITE_API_URL ??
+    (import.meta as any).env?.VITE_API_BASE_URL;
+
+  if (typeof envUrl === 'string' && envUrl.trim() !== '') {
+    return envUrl.trim().replace(/\/+$/, '');
+  }
+
+  return '/api/v1';
+}
+
+export const API_BASE_URL = normalizeApiBaseUrl();
+
+/**
+ * Builds a clean, normalized API request URL ensuring:
+ * - No duplicate /api/v1 (e.g. /api/v1/api/v1/...)
+ * - No double slashes (e.g. //api/v1/... or /api/v1//...)
+ * - Proper prefixing when using relative or custom base URLs
+ */
+export function buildApiUrl(path: string, rawBase?: string): string {
+  const base = normalizeApiBaseUrl(rawBase);
+  const cleanPath = '/' + path.replace(/^\/+/, '');
+
+  if (base.endsWith('/api/v1') && (cleanPath === '/api/v1' || cleanPath.startsWith('/api/v1/'))) {
+    const prefix = base.slice(0, -'/api/v1'.length);
+    return prefix ? `${prefix}${cleanPath}` : cleanPath;
+  }
+
+  if (!base) {
+    return cleanPath;
+  }
+
+  return `${base}${cleanPath}`;
+}
 
 const TOKEN_KEY = 'padhouse_token_v1';
 const REFRESH_KEY = 'padhouse_refresh_token_v1';
@@ -70,7 +110,7 @@ async function tryRefresh(): Promise<boolean> {
 
   refreshInFlight = (async () => {
     try {
-      const res = await fetch(`${API_BASE_URL}/auth/refresh`, {
+      const res = await fetch(buildApiUrl('/auth/refresh'), {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ refreshToken }),
@@ -94,7 +134,7 @@ async function tryRefresh(): Promise<boolean> {
 export async function apiFetch<T>(path: string, options: RequestOptions = {}, retry = true): Promise<T> {
   const { method = 'GET', body, auth = true, query, signal } = options;
 
-  let url = `${API_BASE_URL}${path}`;
+  let url = buildApiUrl(path);
   if (query) {
     const params = new URLSearchParams();
     Object.entries(query).forEach(([k, v]) => {

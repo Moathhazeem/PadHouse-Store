@@ -1,5 +1,7 @@
 import { Module } from '@nestjs/common';
 import { ConfigModule } from '@nestjs/config';
+import { ServeStaticModule } from '@nestjs/serve-static';
+import { join } from 'path';
 import { PrismaModule } from './prisma/prisma.module';
 import { AuthModule } from './auth/auth.module';
 import { UsersModule } from './users/users.module';
@@ -30,6 +32,10 @@ import { HealthController } from './health.controller';
       isGlobal: true,
       envFilePath: ['.env', '.env.local'],
     }),
+    ServeStaticModule.forRoot({
+      rootPath: join(__dirname, '..', 'public'),
+      exclude: ['/api/(.*)', '/health(.*)'],
+    }),
     PrismaModule,
     AuthModule,
     UsersModule,
@@ -56,4 +62,4 @@ import { HealthController } from './health.controller';
   controllers: [HealthController],
   providers: [],
 })
-export class AppModule {}
+export class AppModule { }
