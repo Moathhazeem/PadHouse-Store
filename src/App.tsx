@@ -21,6 +21,7 @@ import {
 } from './services/api';
 import { Header } from './components/Header';
 import { Footer } from './components/Footer';
+import { MobileNavigation } from './components/MobileNavigation';
 import { AssistantChat } from './components/AssistantChat';
 import { HomePage } from './pages/HomePage';
 import { ProductsPage } from './pages/ProductsPage';
@@ -552,7 +553,7 @@ export default function App() {
       />
 
       {/* Page Content View Router with Smooth Transitions */}
-      <main className="flex-1 w-full">
+      <main className="flex-1 w-full ph-page-content">
         <AnimatePresence mode="wait">
           <motion.div
             key={activePage}
@@ -851,6 +852,7 @@ export default function App() {
 
       {/* Main Professional E-commerce Footer */}
       <Footer onNavigate={navigateTo} />
+      {activePage !== 'admin' && <MobileNavigation activePage={activePage} onNavigate={navigateTo} />}
       <AssistantChat
         onCartUpdated={(backendCart) => {
           // Prefer the authoritative snapshot the assistant returned; only fall

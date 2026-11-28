@@ -35,6 +35,7 @@ export const ProductsPage: React.FC<ProductsPageProps> = ({
   const [ratingFilter, setRatingFilter] = useState(0);
   // Hover preview for the interactive star filter (0 = not hovering).
   const [hoverRating, setHoverRating] = useState(0);
+  const [mobileFiltersOpen, setMobileFiltersOpen] = useState(false);
 
   // Filtered & Sorted products
   const filteredProducts = useMemo(() => {
@@ -129,9 +130,15 @@ export const ProductsPage: React.FC<ProductsPageProps> = ({
         </div>
       </div>
 
-      <div className="grid grid-cols-1 lg:grid-cols-4 gap-8">
+      <div className="mb-3 flex items-center justify-between gap-3 lg:hidden">
+        <button type="button" onClick={() => setMobileFiltersOpen((open) => !open)} aria-expanded={mobileFiltersOpen} className="inline-flex min-h-11 items-center gap-2 rounded-xl border border-ph-border bg-white px-3 text-xs font-bold text-ph-ink">
+          <SlidersHorizontal className="h-4 w-4 text-ph-brand" />
+          {mobileFiltersOpen ? 'إخفاء التصفية' : 'تصفية المنتجات'}
+        </button>
+      </div>
+      <div className="grid grid-cols-1 lg:grid-cols-4 gap-5 lg:gap-8">
         {/* Sidebar Filters */}
-        <aside className="lg:col-span-1 space-y-6">
+        <aside className={`${mobileFiltersOpen ? 'block' : 'hidden'} lg:block lg:col-span-1 space-y-6`}>
           <div className="bg-white rounded-2xl p-5 border border-ph-border space-y-5">
             <div className="flex items-center justify-between pb-3 border-b border-ph-border">
               <span className="text-xs font-bold text-ph-ink flex items-center gap-1.5">
@@ -288,7 +295,7 @@ export const ProductsPage: React.FC<ProductsPageProps> = ({
               }
             />
           ) : (
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
+            <div className="grid grid-cols-2 sm:grid-cols-2 lg:grid-cols-3 gap-3 sm:gap-4 lg:gap-5">
               <AnimatePresence mode="popLayout">
                 {filteredProducts.map((prod, index) => (
                   <motion.div

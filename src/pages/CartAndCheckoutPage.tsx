@@ -462,7 +462,7 @@ export const CartAndCheckoutPage: React.FC<CartAndCheckoutPageProps> = ({
 
       {/* Summary */}
       <div className="lg:col-span-1">
-        <div className="bg-white rounded-2xl border border-ph-border shadow-lg p-6 space-y-4 sticky top-24">
+        <div className="bg-white rounded-2xl border border-ph-border shadow-lg p-6 space-y-4 lg:sticky lg:top-24">
           <h3 className="text-sm font-black text-ph-ink">ملخص السلة</h3>
           <div className="space-y-2 text-xs text-ph-muted">
             <div className="flex justify-between"><span>المجموع الفرعي</span><span className="font-bold">{subtotal} ₪</span></div>
@@ -721,7 +721,7 @@ export const CartAndCheckoutPage: React.FC<CartAndCheckoutPageProps> = ({
 
       {/* Order summary */}
       <div className="lg:col-span-1">
-        <div className="bg-white rounded-2xl border border-ph-border shadow-lg p-6 space-y-4 sticky top-24">
+        <div className="bg-white rounded-2xl border border-ph-border shadow-lg p-6 space-y-4 lg:sticky lg:top-24">
           <h3 className="text-sm font-black text-ph-ink">ملخص الطلب</h3>
           <div className="space-y-3 max-h-52 overflow-y-auto pr-1">
             {cart.map((item) => (

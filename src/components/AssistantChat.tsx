@@ -203,7 +203,7 @@ export const AssistantChat: React.FC<AssistantChatProps> = ({
       )}
 
       {!isOpen && (
-        <button type="button" onClick={() => setIsOpen(true)} className="fixed bottom-6 right-6 z-50 flex h-14 w-14 items-center justify-center rounded-full bg-ph-brand text-white shadow-[0_8px_24px_rgba(28,168,158,0.3)] transition hover:-translate-y-0.5 hover:shadow-[0_10px_28px_rgba(28,168,158,0.38)] active:scale-[0.97]" aria-label="افتح مساعد بادهاوس" aria-expanded={false}>
+        <button type="button" onClick={() => setIsOpen(true)} className="ph-chat-launch fixed bottom-6 right-6 z-50 flex h-14 w-14 items-center justify-center rounded-full bg-ph-brand text-white shadow-[0_8px_24px_rgba(28,168,158,0.3)] transition hover:-translate-y-0.5 hover:shadow-[0_10px_28px_rgba(28,168,158,0.38)] active:scale-[0.97]" aria-label="افتح مساعد بادهاوس" aria-expanded={false}>
           <MessageCircle className="h-6 w-6" aria-hidden="true" />
         </button>
       )}

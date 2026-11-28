@@ -7,7 +7,7 @@ interface FooterProps {
 
 export const Footer: React.FC<FooterProps> = ({ onNavigate }) => {
   return (
-    <footer className="w-full bg-ph-brand-dark text-white pt-10 pb-6 border-t border-ph-border mt-16">
+    <footer className="ph-store-footer w-full bg-ph-brand-dark text-white pt-10 pb-6 border-t border-ph-border mt-16">
       <div className="max-w-7xl mx-auto px-4 sm:px-6">
 
 

@@ -195,13 +195,13 @@ export const Header: React.FC<HeaderProps> = ({
   return (
     <header className="sticky top-0 z-40 w-full bg-white shadow-[0_2px_12px_rgba(15,23,42,0.06)] border-b border-ph-border">
       {/* Main Desktop / Mobile Header */}
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 py-3.5">
+      <div className="max-w-7xl mx-auto ph-header-inner px-4 sm:px-6 py-3.5">
         <div className="flex items-center justify-between gap-4 md:gap-8">
           {/* Logo & Mobile Menu Toggle */}
           <div className="flex items-center gap-3">
             <button
               onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-              className="md:hidden p-2 text-ph-ink hover:bg-white rounded-lg transition-colors duration-200"
+              className="md:hidden ph-mobile-menu-toggle p-2 text-ph-ink hover:bg-white rounded-lg transition-colors duration-200"
               aria-label="القائمة الرئيسية"
             >
               {mobileMenuOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
@@ -228,7 +228,7 @@ export const Header: React.FC<HeaderProps> = ({
           </div>
 
           {/* Desktop Search Bar */}
-          <div className="hidden md:flex flex-1 max-w-xl mx-4">
+          <div className="hidden lg:flex flex-1 max-w-xl mx-4">
             <SearchBar
               products={products}
               onSelectProduct={onSelectProduct}
@@ -236,11 +236,11 @@ export const Header: React.FC<HeaderProps> = ({
             />
           </div>
 
-          <button onClick={() => onNavigate('products')} className="hidden sm:inline-flex shrink-0 items-center rounded-xl border border-ph-brand px-3 py-2 text-xs font-bold text-ph-brand hover:bg-ph-brand hover:text-white transition-colors duration-200">جميع المنتجات</button>
+          <button onClick={() => onNavigate('products')} className="hidden lg:inline-flex shrink-0 items-center rounded-xl border border-ph-brand px-3 py-2 text-xs font-bold text-ph-brand hover:bg-ph-brand hover:text-white transition-colors duration-200">جميع المنتجات</button>
           {/* Actions: Account, Wishlist, Cart */}
           <div className="flex items-center gap-2 sm:gap-4">
             {/* User Account / Profile */}
-            <div className="relative">
+            <div className="relative ph-header-account">
               {currentUser ? (
                 <div>
                   <button
@@ -345,7 +345,7 @@ export const Header: React.FC<HeaderProps> = ({
             {/* Wishlist Button */}
             <button
               onClick={() => onNavigate('wishlist')}
-              className="relative p-2.5 rounded-xl text-ph-ink hover:text-ph-brand hover:bg-white transition-colors duration-200"
+              className="ph-header-wishlist relative p-2.5 rounded-xl text-ph-ink hover:text-ph-brand hover:bg-white transition-colors duration-200"
               title="المفضلة"
             >
               <Heart className="w-5 h-5" />
@@ -475,7 +475,7 @@ export const Header: React.FC<HeaderProps> = ({
             {/* Shopping Cart Button */}
             <button
               onClick={() => onNavigate('cart')}
-              className="flex items-center gap-2 bg-ph-brand hover:bg-ph-brand-hover text-white px-3.5 py-2 rounded-xl font-bold text-xs transition-all shadow-sm group"
+              className="ph-header-cart flex items-center gap-2 bg-ph-brand hover:bg-ph-brand-hover text-white px-3.5 py-2 rounded-xl font-bold text-xs transition-all shadow-sm group"
             >
               <div className="relative">
                 <ShoppingBag className={`w-4 h-4 text-white group-hover:scale-110 transition-transform ${cartSyncing ? 'animate-pulse' : ''}`} />
@@ -495,7 +495,7 @@ export const Header: React.FC<HeaderProps> = ({
         </div>
 
         {/* Mobile Search Input */}
-        <div className="mt-3 md:hidden">
+        <div className="mt-3 lg:hidden">
           <SearchBar
             products={products}
             onSelectProduct={onSelectProduct}
