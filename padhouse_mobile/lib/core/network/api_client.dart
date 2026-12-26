@@ -1,6 +1,4 @@
 import 'package:dio/dio.dart';
-import 'package:flutter/foundation.dart'
-    show defaultTargetPlatform, kDebugMode, kIsWeb, TargetPlatform;
 import 'package:flutter_secure_storage/flutter_secure_storage.dart';
 
 /// Secure API client configured with Dio, JWT rotation, and retry policies
@@ -20,26 +18,13 @@ class ApiClient {
   static const FlutterSecureStorage _storage = FlutterSecureStorage();
 
   static String _resolveBaseUrl() {
-    // 1. Explicit override always wins (CI, staging, physical devices).
+    // 1. Explicit override always wins (CI, staging, local dev, LAN IP).
     if (_configuredBaseUrl.isNotEmpty) {
       return _withApiPrefix(_configuredBaseUrl);
     }
 
-    // 2. Release and profile builds always target the production backend.
-    if (!kDebugMode) {
-      return _withApiPrefix(productionBaseUrl);
-    }
-
-    // 3. Debug builds resolve a local development backend.
-    final host = Uri.base.host;
-    if (kIsWeb && const {'localhost', '127.0.0.1', '::1'}.contains(host)) {
-      return _withApiPrefix(Uri(scheme: 'http', host: host, port: 4000).toString());
-    }
-    // Android emulators use 10.0.2.2 to reach the development host's loopback.
-    if (!kIsWeb && defaultTargetPlatform == TargetPlatform.android) {
-      return _withApiPrefix('http://10.0.2.2:4000');
-    }
-    return _withApiPrefix(localDevelopmentBaseUrl);
+    // 2. Consistent default across Web, Mobile, Debug, Profile, and Release.
+    return _withApiPrefix(productionBaseUrl);
   }
 
   static String _withApiPrefix(String value) {

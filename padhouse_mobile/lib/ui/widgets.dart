@@ -99,7 +99,10 @@ class NetImage extends StatelessWidget {
                 width: width,
                 height: height,
                 fit: fit,
-                errorBuilder: (_, __, ___) => fallbackPlaceholder,
+                errorBuilder: (_, error, __) {
+                  debugPrint('NetImage failed [$safeUrl]: $error');
+                  return fallbackPlaceholder;
+                },
                 loadingBuilder: (context, child, loadingProgress) {
                   if (loadingProgress == null) {
                     return AnimatedOpacity(
